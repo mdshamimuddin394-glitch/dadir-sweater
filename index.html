@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>দাদির সোয়েটার</title>
+<style>body{font-family:Arial;background:#FFF3E0;text-align:center;padding:20px}.card{background:white;padding:20px;border-radius:20px;max-width:400px;margin:auto}button{background:#E65100;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:18px}</style>
+</head>
+<body><div class="card"><h1>🧶 দাদির সোয়েটার</h1><p>শীতের সকালে দাদি সোয়েটার বুনতেছে...</p><h2 style="font-size:60px">👵🧶</h2><button onclick="bunon()">সোয়েটার বুনো</button><p id="msg">দাদি বলছে: বাবু, ঠান্ডা লাগবো, সোয়েটার পরো!</p><p>বোনা হইছে: <span id="count">0</span>%</p></div><script>let c=0;function bunon(){c+=10;if(c>100)c=100;document.getElementById('count').innerText=c;if(c==100)document.getElementById('msg').innerText="হইয়া গেছে! দাদির সোয়েটার রেডি! ❤️";else document.getElementById('msg').innerText="দাদি বুনতেছে... "+c+"% হইছে";}</script></body></html>
