@@ -1,6 +1,76 @@
 <!DOCTYPE html>
 <html lang="bn">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>দাদির সোয়েটার</title>
-<style>body{font-family:Arial;background:#FFF3E0;text-align:center;padding:20px}.card{background:white;padding:20px;border-radius:20px;max-width:400px;margin:auto}button{background:#E65100;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:18px}</style>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>দাদির সোয়েটার 🧶</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}
+body{background:#FFF3E6;padding:15px}
+.card{max-width:420px;margin:auto;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.top{padding:20px;text-align:center;background:linear-gradient(180deg,#FFE8D6,#FFF)}
+.top h1{font-size:38px;line-height:1.2;color:#4A2323}
+.top h1 span{color:#E85D2B}
+.top p{color:#666;margin-top:8px}
+.hero{margin:15px;border-radius:20px;overflow:hidden;position:relative;height:220px;background:linear-gradient(135deg,#FFD1B8,#FF9A8B);display:flex;align-items:center;justify-content:center;font-size:90px}
+.hero-text{position:absolute;bottom:10px;left:10px;background:#fff;padding:6px 12px;border-radius:20px;font-size:14px}
+.progress-box{margin:15px;background:#FFF7F0;padding:15px;border-radius:18px}
+.progress-box h2{font-size:22px}
+.bar{height:12px;background:#FFE0D0;border-radius:20px;margin:10px 0;overflow:hidden}
+#fill{height:100%;width:0%;background:linear-gradient(90deg,#FF8A5C,#FF3D68);border-radius:20px;transition:.5s}
+button{width:calc(100% - 30px);margin:0 15px 10px;padding:16px;border:none;border-radius:15px;background:#F95D1E;color:#fff;font-size:22px;font-weight:bold;cursor:pointer;box-shadow:0 5px 15px rgba(249,93,30,.4)}
+button:active{transform:scale(.97)}
+.colors{display:flex;gap:12px;justify-content:center;margin:15px}
+.color{width:55px;height:55px;border-radius:50%;cursor:pointer;border:3px solid transparent}
+.color.active{border-color:#F95D1E;transform:scale(1.1)}
+.msg{text-align:center;padding:0 15px 20px;color:#333;font-size:17px;line-height:1.6}
+.footer{text-align:center;font-size:13px;color:#999;padding-bottom:15px}
+</style>
 </head>
-<body><div class="card"><h1>🧶 দাদির সোয়েটার</h1><p>শীতের সকালে দাদি সোয়েটার বুনতেছে...</p><h2 style="font-size:60px">👵🧶</h2><button onclick="bunon()">সোয়েটার বুনো</button><p id="msg">দাদি বলছে: বাবু, ঠান্ডা লাগবো, সোয়েটার পরো!</p><p>বোনা হইছে: <span id="count">0</span>%</p></div><script>let c=0;function bunon(){c+=10;if(c>100)c=100;document.getElementById('count').innerText=c;if(c==100)document.getElementById('msg').innerText="হইয়া গেছে! দাদির সোয়েটার রেডি! ❤️";else document.getElementById('msg').innerText="দাদি বুনতেছে... "+c+"% হইছে";}</script></body></html>
+<body>
+<div class="card">
+  <div class="top">
+    <h1>🧶 দাদির <span>সোয়েটার</span></h1>
+    <p>শীতের সকালে দাদি সোয়েটার বুনতেছে...</p>
+  </div>
+  <div class="hero" id="hero">👵🏻🧶
+    <div class="hero-text">❤️ শীতের সকালের ভালোবাসা</div>
+  </div>
+  <div class="progress-box">
+    <h2>আপনার সোয়েটার - <span id="pct">0%</span></h2>
+    <div class="bar"><div id="fill"></div></div>
+    <p id="status">শুরু করো, দাদি বুনতেছে!</p>
+  </div>
+  <button onclick="knit()">🧶 সোয়েটার বুনো</button>
+  <div style="text-align:center;font-weight:bold">পছন্দের কালার</div>
+  <div class="colors">
+    <div class="color active" style="background:#FF6B9D" onclick="setColor(this,'#FF6B9D','গোলাপি')"></div>
+    <div class="color" style="background:#F5E6CC" onclick="setColor(this,'#F5E6CC','ক্রিম')"></div>
+    <div class="color" style="background:#A8D5A2" onclick="setColor(this,'#A8D5A2','সবুজ')"></div>
+    <div class="color" style="background:#C9A7EB" onclick="setColor(this,'#C9A7EB','ল্যাভেন্ডার')"></div>
+  </div>
+  <div class="msg" id="dadiMsg">দাদি বলছে: বাবু, ঠান্ডা লাগবো, সোয়েটার পরো!</div>
+  <div class="footer">Made with ❤️ by SHTV24 | Dadir Sweater - Deck the Pixels</div>
+</div>
+<script>
+let p=0, colorName='গোলাপি';
+let msgs=["দাদি বলছে: আস্তে আস্তে বুনতেছি...","দাদি বলছে: তোমার জন্য গরম সোয়েটার!","দাদি বলছে: আর একটু বাকি!","দাদি বলছে: হই গেছে! পরো দেখি! ❤️"];
+function knit(){
+  if(p>=100){p=0}
+  p+=20; if(p>100)p=100;
+  document.getElementById('fill').style.width=p+'%';
+  document.getElementById('pct').innerText=p+'%';
+  document.getElementById('status').innerText='বোনা হইছে: '+p+'% - '+colorName+' সোয়েটার';
+  document.getElementById('dadiMsg').innerText=msgs[Math.floor(p/25)]||msgs[3];
+  if(p==100) alert('🎉 হই গেছে! দাদির সোয়েটার রেডি!');
+}
+function setColor(el,c,name){
+  document.querySelectorAll('.color').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  colorName=name;
+  document.getElementById('hero').style.background=c;
+  document.getElementById('status').innerText='কালার বদলাইছে: '+name;
+}
+</script>
+</body>
+</html>
